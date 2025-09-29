@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketFit Blueprint: International GTM Questionnaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Tahoma:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #f8f9fa; 
+            --surface: #ffffff;    
+            --primary: #f59e0b;     
+            --primary-light: #fbbf24;
+            --text-main: #1f2937;      
+            --text-secondary: #4b5563; 
+            --border-color: #dee2e6;   
+        }
+
+        body {
+            font-family: 'Archivo', 'Tahoma', sans-serif;
+            background-color: var(--background);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 40px;
+            align-items: flex-start;
+        }
+        
+        .questionnaire-panel {
+             background-color: var(--surface);
+             border-radius: 24px;
+             border: 1px solid var(--border-color);
+             padding: 50px;
+             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+        }
+        
+        .snapshot-panel {
+            position: sticky;
+            top: 40px;
+            background-color: var(--surface);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            border-radius: 12px;
+            padding: 0;
+            margin: 0 auto 30px auto;
+            max-width: 240px;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        
+        h3 {
+             font-size: 20px;
+             color: var(--text-main);
+             font-weight: 600;
+             margin-top: 30px;
+             margin-bottom: 15px;
+        }
+        
+        .snapshot-panel h3 {
+             font-size: 18px;
+             margin-top: 0;
+             padding-bottom: 10px;
+             border-bottom: 1px solid var(--border-color);
+        }
+
+        p.description {
+            margin-top: -15px;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-item {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+            background-color: var(--surface);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .navigation-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            background-image: linear-gradient(to right, #fbbf24, #f59e0b);
+            color: #1f2937;
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px -5px rgba(251, 191, 36, 0.5);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px -5px rgba(251, 191, 36, 0.7);
+        }
+        
+         .btn-secondary {
+            background-image: none;
+            background-color: var(--surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
+         }
+         
+         .btn-secondary:hover {
+             background-color: var(--background);
+             color: var(--text-main);
+         }
+         
+        .btn:disabled {
+            background-image: none;
+            background-color: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .step-indicator {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .dynamic-item-container {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .dynamic-table-row {
+            display: grid;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .dynamic-table-row.asset-row {
+             grid-template-columns: 1fr 1fr 40px;
+        }
+         .dynamic-table-row.kpi-row {
+             grid-template-columns: 1fr 1fr 1fr 40px;
+        }
+        .dynamic-table-row.cert-row {
+             grid-template-columns: 1fr 1fr 1fr 40px;
+        }
+        .dynamic-table-row.team-row {
+             grid-template-columns: 1fr 1fr;
+             margin-bottom: 15px;
+        }
+        .team-row-bottom {
+             grid-template-columns: 1fr 40px;
+             margin-top: 15px;
+        }
+        
+        .btn-add, .btn-remove {
+            background-color: #e9ecef;
+            color: var(--text-main);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn-add {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        .btn-remove {
+            padding: 8px 12px;
+            font-size: 18px;
+            color: #ef4444;
+            background-color: #fee2e2;
+        }
+        .btn-add:hover {
+             background-color: #ced4da;
+        }
+        .btn-remove:hover {
+            background-color: #fca5a5;
+            color: #7f1d1d;
+        }
+        
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .intro-card {
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Snapshot Styles */
+        .snapshot-card {
+            background-color: var(--background);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .snapshot-card h4 {
+            font-size: 16px;
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+        }
+        .snapshot-item {
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .snapshot-item:last-child {
+            border-bottom: none;
+        }
+        .snapshot-item span:first-child { font-weight: 500; color: var(--text-secondary); }
+        .snapshot-item span:last-child { font-weight: 600; color: var(--text-main); text-align: right; }
+        .snapshot-placeholder { color: #adb5bd; font-style: italic; }
+        
+        .readiness-score {
+            text-align: center;
+        }
+        .readiness-score .score-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+         .readiness-score .score-label {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: -10px;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding: 10px;
+            background-color: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="questionnaire-panel">
+            <form id="gtm-form">
+                <!-- Step 0: Introduction -->
+                <div class="form-section active" data-step="0">
+                    <div class="header">
+                        <div class="logo-container">
+                            <img src="https://tifagency.com/wp-content/uploads/2024/05/Group-154.png" alt="The Ideas Factory Logo">
+                        </div>
+                        <h1>Welcome to the MarketFit Blueprint™</h1>
+                        <p>Your roadmap to confident, data-informed growth.</p>
+                    </div>
+                    
+                    <div class="intro-card" style="text-align: center;">
+                         <p style="font-size: 1.2em; font-weight: 500; color: var(--text-main);">Growth = Opportunity – Strategic Risk</p>
+                    </div>
+        
+                    <div class="grid-2-col">
+                         <div class="intro-card">
+                            <h3>What It Is</h3>
+                            <p>An 8-week research and strategy framework that provides the evidence, insights, and baseline necessary to design an effective Go-to-Market strategy.</p>
+                        </div>
+                        <div class="intro-card">
+                            <h3>Who It’s For</h3>
+                            <p>B2B industrial-tech companies considering U.S. expansion, leaders seeking evidence-based decisions, and teams needing U.S.-specific targeting.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Step 1: Initial Details & Strategy -->
+                <div class="form-section" data-step="1">
+                    <h2>Section 1: Initial Details & Strategy</h2>
+                    <div class="grid-2-col">
+                        <div class="form-item">
+                            <label for="orgName">Organization Name</label>
+                            <input type="text" id="orgName" placeholder="Your company's name">
+                        </div>
+                         <div class="form-item">
+                            <label for="contactPerson">Contact Person</label>
+                            <input type="text" id="contactPerson" placeholder="Your full name">
+                        </div>
+                    </div>
+                     <div class="grid-2-col">
+                        <div class="form-item">
+                            <label for="contactRole">Your Role</label>
+                            <input type="text" id="contactRole" placeholder="e.g., CEO, Head of Sales">
+                        </div>
+                         <div class="form-item">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="your.email@company.com">
+                        </div>
+                    </div>
+                    <div class="form-item">
+                        <label for="targetMarketRationale">Target Market Selection Rationale</label>
+                        <textarea id="targetMarketRationale" placeholder="Why was this specific country/region chosen? (e.g., market size, competitive gap, strategic partnerships, regulatory environment)"></textarea>
+                    </div>
+                    <div class="form-item">
+                        <label for="primaryGoal">Primary Goal for International Expansion</label>
+                        <input type="text" id="primaryGoal" placeholder="e.g., Establish a US production facility, capture 5% of the regional market share.">
+                    </div>
+                </div>
+    
+                <!-- Step 2: Product/Offering Definition -->
+                <div class="form-section" data-step="2">
+                    <h2>Section 2: Product & Compliance</h2>
+                    <p class="description">Detail the products or services you intend to offer in the new market. Focus on their current state.</p>
+                    <div id="products-container">
+                        <!-- Dynamic products will be added here -->
+                    </div>
+                    <button type="button" class="btn-add" onclick="addProduct()">+ Add Product/Service</button>
+                    
+                    <h3>Assurance, Compliance & Certificates</h3>
+                    <p class="description">List any existing certifications that could be valuable for the internationalization strategy.</p>
+                     <div id="certs-container">
+                        <!-- Dynamic certs will be added here -->
+                    </div>
+                    <button type="button" class="btn-add" onclick="addCertificate()">+ Add Certificate</button>
+                </div>
+    
+                <!-- Step 3: Home Market Intelligence -->
+                <div class="form-section" data-step="3">
+                    <h2>Section 3: Home Market Intelligence</h2>
+                    <p class="description">Help us understand what success looks like in your current market. This will be our baseline for the new market.</p>
+                    <div class="form-item">
+                        <label for="icp">Ideal Customer Profile (in your current market)</label>
+                        <textarea id="icp" placeholder="Describe your most successful customer company: specific industries (e.g., manufacturing, aerospace), company size, annual revenue, location."></textarea>
+                    </div>
+                    <div class="form-item">
+                        <label for="decisionMakers">Decision-Making Unit (DMU) & Key Personas</label>
+                        <textarea id="decisionMakers" placeholder="Who is involved in a typical B2B purchase in your home market? (e.g., Plant Manager, Head of Procurement, CTO). What are their primary concerns?"></textarea>
+                    </div>
+                     <div class="form-item">
+                        <label for="homeCompetitors">Primary Competitors (in your current market)</label>
+                        <textarea id="homeCompetitors" placeholder="List your top 2-3 competitors in your home market. What are their main strengths and weaknesses?"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Operational & Strategic Capabilities -->
+                <div class="form-section" data-step="4">
+                    <h2>Section 4: Operational & Strategic Capabilities</h2>
+                    
+                    <h3>Value Chain Analysis (Lean Six Sigma Perspective)</h3>
+                    <p class="description">Describe your current processes. This helps us identify efficiencies and potential bottlenecks for international scaling.</p>
+                     <div class="form-item">
+                        <label for="operations">Operations & Production</label>
+                        <textarea id="operations" placeholder="Describe your key production/service delivery steps. What are the typical cycle times? Where do bottlenecks or delays (waste) occur?"></textarea>
+                    </div>
+                     <div class="form-item">
+                        <label for="outboundLogistics">Logistics & Distribution</label>
+                        <textarea id="outboundLogistics" placeholder="How do you handle order fulfillment and shipping? Describe the process from receiving an order to customer delivery."></textarea>
+                    </div>
+                     <div class="form-item">
+                        <label for="qualityControl">Quality Control & Service</label>
+                        <textarea id="qualityControl" placeholder="What are your current quality assurance processes? How do you handle post-sale support, returns, or warranty claims?"></textarea>
+                    </div>
+                    
+                    <h3>Core Capabilities & Competitive Advantage</h3>
+                    <p class="description">Help us understand what makes your organization unique. This will be the basis for our VRIO analysis.</p>
+                    <div class="form-item">
+                        <label for="capability_value">Valuable Capabilities</label>
+                        <textarea id="capability_value" placeholder="What specific activities or resources does your company have that allow you to create superior value for your customers? (e.g., proprietary technology, specialized team expertise, unique supplier relationships)"></textarea>
+                    </div>
+                    <div class="form-item">
+                        <label for="capability_rarity">Rare or Unique Capabilities</label>
+                        <textarea id="capability_rarity" placeholder="Which of the capabilities listed above are unique to your organization, or very rare in your industry?"></textarea>
+                    </div>
+                     <div class="form-item">
+                        <label for="capability_imitability">Difficult-to-Imitate Capabilities</label>
+                        <textarea id="capability_imitability" placeholder="What makes these capabilities difficult or costly for a competitor to copy? (e.g., patents, high capital investment, complex company culture, years of learning)"></textarea>
+                    </div>
+                </div>
+    
+                <!-- Step 5: Marketing & Sales Baseline -->
+                <div class="form-section" data-step="5">
+                    <h2>Section 5: Marketing & Sales Baseline</h2>
+                    <div class="form-item">
+                        <label for="salesProcess">Current Sales Process & Cycle</label>
+                        <textarea id="salesProcess" placeholder="Describe your current sales cycle from lead to close. What is the average length? Is it direct sales, channel partners, or a hybrid model?"></textarea>
+                    </div>
+                    <div class="form-item">
+                        <h3>Existing Marketing & Sales Assets</h3>
+                        <p class="description">List your most effective current assets. This helps us know what we can adapt or leverage.</p>
+                        <div id="assets-container">
+                            <!-- Dynamic assets will be added here -->
+                        </div>
+                        <button type="button" class="btn-add" onclick="addAsset()">+ Add Asset</button>
+                    </div>
+                </div>
+    
+                <!-- Step 6: Resources & Metrics -->
+                <div class="form-section" data-step="6">
+                    <h2>Section 6: Resources & Metrics</h2>
+                    <div class="form-item">
+                        <h3>International Expansion Team</h3>
+                        <div id="team-container">
+                            <!-- Dynamic team members will be added here -->
+                        </div>
+                        <button type="button" class="btn-add" onclick="addTeamMember()">+ Add Team Member</button>
+                    </div>
+                     <div class="form-item">
+                        <label for="budget">Allocated Budget (USD)</label>
+                        <input type="text" id="budget" placeholder="What is the approved or estimated budget for this market entry initiative (first 12-18 months)?">
+                    </div>
+                    <div class="form-item">
+                        <h3>Home Market Baseline KPIs</h3>
+                        <p class="description">Provide your current performance metrics. This is the benchmark we will measure success against.</p>
+                         <div id="kpis-container">
+                            <!-- Dynamic kpis will be added here -->
+                        </div>
+                        <button type="button" class="btn-add" onclick="addKPI()">+ Add Custom KPI</button>
+                    </div>
+                </div>
+                
+                <!-- Step 7: Final Comments & Document Upload -->
+                <div class="form-section" data-step="7">
+                    <h2>Final Comments & Document Upload</h2>
+                    <div class="intro-card">
+                        <h3>Thank You & Next Steps</h3>
+                        <p>You're almost done! Please provide any final comments and then use the link below to upload all supporting documents to a secure folder.</p>
+                    </div>
+                    <div class="form-item">
+                        <label for="additionalComments">Additional Comments or Information</label>
+                        <textarea id="additionalComments" placeholder="Is there anything else you'd like to share? Any specific concerns, ideas, or documents you think are relevant?"></textarea>
+                    </div>
+                    <h3>Document Checklist & Upload</h3>
+                    <p class="description">Please gather the following documents and upload them to the shared Google Drive folder.</p>
+                    <ul class="checklist">
+                        <li>Product Technical Documentation / Media</li>
+                        <li>Relevant Company, Process, or Product Certificates</li>
+                        <li>Organizational Charts or Process Maps</li>
+                        <li>Copies of Key Marketing & Sales Assets</li>
+                        <li>Recent Performance Reports (KPIs)</li>
+                    </ul>
+                    <a href="https://drive.google.com/drive/folders/1w16TOfeMWKgMEBcsIDr573J_IjK9OFhN?usp=sharing" target="_blank" class="btn" style="display: block; text-align: center; margin-top: 20px;">Open Secure Upload Folder</a>
+                </div>
+    
+                <div class="navigation-container">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" onclick="changeStep(-1)" disabled>Previous</button>
+                    <div id="step-indicator" class="step-indicator">Introduction</div>
+                    <button type="button" id="nextBtn" class="btn" onclick="changeStep(1)">Start Questionnaire</button>
+                    <button type="button" id="submitBtn" class="btn" onclick="handleSubmit()" style="display: none;">Submit & Generate Summary</button>
+                </div>
+            </form>
+        </div>
+        <div class="snapshot-panel">
+            <h3>Blueprint Snapshot</h3>
+            <div id="snapshot-container">
+                 <div class="snapshot-placeholder">Your summary will appear here as you fill out the form.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 7;
+        let productCounter = 0;
+
+        const initialAssets = [
+            { name: "Company Website", link: "" },
+            { name: "Product Catalog / Technical Datasheets", link: "" },
+            { name: "Key Customer Case Studies", link: "" }
+        ];
+
+        const initialKPIs = [
+            { name: "Sales: Average Deal Size", current: "", target: "" },
+            { name: "Sales: Sales Cycle Length (Days)", current: "", target: "" },
+            { name: "Marketing: Customer Acquisition Cost (CAC)", current: "", target: "" },
+            { name: "Operations: On-Time Delivery Rate", current: "", target: "" }
+        ];
+        
+        const initialTeam = [
+            { name: "", role: "Project Lead / Sponsor", email: "", responsibilities: "" },
+            { name: "", role: "Commercial Lead (Sales/Marketing)", email: "", responsibilities: "" }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showStep(0);
+            addProduct();
+            addCertificate();
+            initialAssets.forEach(asset => addAsset(asset.name, asset.link));
+            initialKPIs.forEach(kpi => addKPI(kpi.name, kpi.current, kpi.target));
+            initialTeam.forEach(member => addTeamMember(member.name, member.role, member.email, member.responsibilities));
+            
+            document.getElementById('gtm-form').addEventListener('input', updateSnapshot);
+        });
+
+        function showStep(step) {
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelector(`.form-section[data-step="${step}"]`).classList.add('active');
+            
+            const indicator = document.getElementById('step-indicator');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (step === 0) {
+                indicator.textContent = "Introduction";
+                prevBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                nextBtn.textContent = 'Start Questionnaire';
+            } else {
+                indicator.textContent = `Step ${step} of ${totalSteps - 1}`;
+                prevBtn.style.display = 'inline-block';
+                prevBtn.disabled = step === 1;
+                nextBtn.style.display = step === totalSteps ? 'none' : 'inline-block';
+                submitBtn.style.display = step === totalSteps ? 'inline-block' : 'none';
+                nextBtn.textContent = 'Next';
+            }
+        }
+
+        function changeStep(n) {
+            currentStep += n;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            if (currentStep < 0) currentStep = 0;
+            showStep(currentStep);
+        }
+        
+        function updateSnapshot() {
+            const container = document.getElementById('snapshot-container');
+            const data = gatherFormData();
+            
+            if (!data.orgName.value && !data.primaryGoal.value) {
+                 container.innerHTML = `<div class="snapshot-placeholder">Your summary will appear here as you fill out the form.</div>`;
+                 return;
+            }
+            
+            let snapshotHTML = '';
+            const readiness = calculateReadinessScore(data);
+
+            snapshotHTML += `
+                <div class="snapshot-card readiness-score">
+                    <div class="score-value">${readiness.score}%</div>
+                    <div class="score-label">Market Readiness Score</div>
+                </div>`;
+            
+            snapshotHTML += `
+                 <div class="snapshot-card">
+                    <h4>Key Insights</h4>
+                    <ul style="font-size: 14px; padding-left: 15px; margin: 0;">
+                        ${readiness.insights.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                </div>`;
+            
+            const productRows = data.products.map(p => `<tr><td>${p.name || 'N/A'}</td><td>${data.icp.value ? 'Fit Analysis Pending' : 'ICP Not Defined'}</td></tr>`).join('');
+            if (data.products.length > 0 && data.products[0].name){
+                snapshotHTML += `
+                    <div class="snapshot-card">
+                        <h4>Product-Audience Matrix</h4>
+                        <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
+                            <thead><tr><th style="border: 1px solid var(--border-color); padding: 5px;">Product</th><th style="border: 1px solid var(--border-color); padding: 5px;">Fit with ICP</th></tr></thead>
+                            <tbody>${productRows}</tbody>
+                        </table>
+                    </div>`;
+            }
+
+            const kpiRows = data.kpisData.filter(kpi => kpi.current || kpi.target).slice(0, 3).map(kpi => `
+                <div class="snapshot-item"><span>${kpi.name}:</span> <span>${kpi.current || 'N/A'}</span></div>
+            `).join('');
+            if(kpiRows) {
+                snapshotHTML += `
+                    <div class="snapshot-card">
+                        <h4>Key Metrics (Current)</h4>
+                        ${kpiRows}
+                    </div>`;
+            }
+            
+            snapshotHTML += `
+                 <div class="snapshot-card">
+                    <h4>Financials</h4>
+                    <div class="snapshot-item"><span>Allocated Budget:</span> <span>${data.budget.value ? data.budget.value + ' USD' : '<span class="snapshot-placeholder">Not set</span>'}</span></div>
+                </div>`;
+
+            container.innerHTML = snapshotHTML;
+        }
+
+        function addProduct() {
+            productCounter++;
+            const container = document.getElementById('products-container');
+            const productHTML = `
+                <div class="dynamic-item-container" id="product-${productCounter}">
+                    <h3>Product / Service #${productCounter}</h3>
+                    <div class="form-item">
+                        <label for="productName-${productCounter}">Product/Service Name</label>
+                        <input type="text" id="productName-${productCounter}" placeholder="e.g., Industrial Sensor Model X-100">
+                    </div>
+                    <div class="form-item">
+                        <label for="productDescription-${productCounter}">Technical Specifications & Core Functionality (Current State)</label>
+                        <textarea id="productDescription-${productCounter}" placeholder="Describe core features, key specs, materials, and performance data as it exists today."></textarea>
+                    </div>
+                    <div class="form-item">
+                        <label for="productUseCase-${productCounter}">Primary Use Case (in Home Market)</label>
+                        <textarea id="productUseCase-${productCounter}" placeholder="Describe the main problem this product solves for your current customers."></textarea>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', productHTML);
+        }
+        
+        function addCertificate() {
+            const container = document.getElementById('certs-container');
+            const certHTML = `
+                <div class="dynamic-table-row cert-row">
+                    <input type="text" placeholder="Certificate Name (e.g., ISO 9001)" class="cert-name">
+                    <input type="text" placeholder="Governing Body (e.g., ANSI)" class="cert-body">
+                    <input type="text" placeholder="Applicable Region(s)" class="cert-region">
+                    <button type="button" class="btn-remove" onclick="this.parentElement.remove()">-</button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', certHTML);
+        }
+        
+        function addAsset(name = "", link = "") {
+            const container = document.getElementById('assets-container');
+            const assetHTML = `
+                <div class="dynamic-table-row asset-row">
+                    <input type="text" placeholder="Asset Name (e.g., Brochure)" class="asset-name" value="${name}">
+                    <input type="text" placeholder="Link (URL)" class="asset-link" value="${link}">
+                    <button type="button" class="btn-remove" onclick="this.parentElement.remove()">-</button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', assetHTML);
+        }
+        
+        function addTeamMember(name = "", role = "", email = "", responsibilities = "") {
+            const container = document.getElementById('team-container');
+            const teamHTML = `
+                 <div class="dynamic-item-container">
+                    <div class="dynamic-table-row team-row">
+                        <input type="text" placeholder="Name" class="team-name" value="${name}">
+                        <input type="text" placeholder="Role" class="team-role" value="${role}">
+                    </div>
+                     <div class="dynamic-table-row team-row">
+                        <input type="email" placeholder="Email" class="team-email" value="${email}">
+                        <textarea placeholder="Responsibilities" class="team-responsibilities" rows="1">${responsibilities}</textarea>
+                    </div>
+                    <div class="dynamic-table-row team-row-bottom">
+                        <div></div>
+                        <button type="button" class="btn-remove" onclick="this.closest('.dynamic-item-container').remove()">-</button>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', teamHTML);
+        }
+
+        function addKPI(name = "", current = "", target = "") {
+            const container = document.getElementById('kpis-container');
+            const kpiHTML = `
+                <div class="dynamic-table-row kpi-row">
+                    <input type="text" placeholder="KPI Name (e.g., CAC)" class="kpi-name" value="${name}">
+                    <input type="text" placeholder="Current Result" class="kpi-current" value="${current}">
+                    <input type="text" placeholder="Target Goal" class="kpi-target" value="${target}">
+                    <button type="button" class="btn-remove" onclick="this.parentElement.remove()">-</button>
+                </div>
+            `;
+             container.insertAdjacentHTML('beforeend', kpiHTML);
+        }
+
+        function isFilled(value) {
+            return value && value.trim().length > 10;
+        }
+
+        function calculateReadinessScore(data) {
+            let score = 0;
+            const insights = [];
+
+            let strategyScore = 0;
+            if (isFilled(data.targetMarketRationale.value)) strategyScore += 15;
+            if (isFilled(data.primaryGoal.value)) strategyScore += 10;
+            if (strategyScore < 15) insights.push("Strategic rationale for market entry needs clarification.");
+            score += strategyScore;
+
+            let productScore = 0;
+            if (data.products.length > 0 && isFilled(data.products[0].name) && isFilled(data.products[0].description)) {
+                productScore += 20;
+            } else {
+                 insights.push("Product definition is incomplete.");
+            }
+            score += productScore;
+
+            let intelScore = 0;
+            if (isFilled(data.icp.value)) intelScore += 10;
+            if (isFilled(data.homeCompetitors.value)) intelScore += 10;
+            if (intelScore < 20) insights.push("Baseline intelligence from the home market is needed.");
+            score += intelScore;
+            
+            let capScore = 0;
+            if (isFilled(data.capability_value.value)) capScore += 10;
+            if (isFilled(data.capability_rarity.value)) capScore += 15;
+            if (isFilled(data.capability_imitability.value)) capScore += 10;
+            if(capScore < 20) insights.push("Sustainable competitive advantages are not yet clearly defined.");
+            else if (!isFilled(data.capability_imitability.value)) insights.push("A unique capability is noted, but its defensibility is unclear.");
+            score += capScore;
+            
+            return { score: Math.round(score), insights };
+        }
+
+        function gatherFormData() {
+            const data = {};
+            const inputs = document.querySelectorAll('#gtm-form input, #gtm-form textarea, #gtm-form select');
+            inputs.forEach(input => {
+                if (input.id && !input.closest('.dynamic-table-row') && !input.closest('.dynamic-item-container')) {
+                    const labelElement = document.querySelector(`label[for='${input.id}']`);
+                    data[input.id] = { label: labelElement ? labelElement.textContent : input.id, value: input.value };
+                }
+            });
+
+            data.products = Array.from(document.querySelectorAll('#products-container .dynamic-item-container')).map((prod, index) => ({ name: prod.querySelector(`#productName-${index + 1}`).value, description: prod.querySelector(`#productDescription-${index + 1}`).value, useCase: prod.querySelector(`#productUseCase-${index + 1}`).value }));
+            data.certs = Array.from(document.querySelectorAll('#certs-container .dynamic-table-row')).map(row => ({ name: row.querySelector('.cert-name').value, body: row.querySelector('.cert-body').value, region: row.querySelector('.cert-region').value })).filter(c => c.name);
+            data.assets = Array.from(document.querySelectorAll('#assets-container .dynamic-table-row')).map(row => ({ name: row.querySelector('.asset-name').value, link: row.querySelector('.asset-link').value })).filter(a => a.name);
+            data.team = Array.from(document.querySelectorAll('#team-container .dynamic-item-container')).map(row => ({ name: row.querySelector('.team-name').value, role: row.querySelector('.team-role').value, email: row.querySelector('.team-email').value, responsibilities: row.querySelector('.team-responsibilities').value })).filter(t => t.name || t.role);
+            data.kpisData = Array.from(document.querySelectorAll('#kpis-container .dynamic-table-row')).map(row => ({ name: row.querySelector('.kpi-name').value, current: row.querySelector('.kpi-current').value, target: row.querySelector('.kpi-target').value })).filter(k => k.name);
+            return data;
+        }
+
+        async function handleSubmit() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const data = gatherFormData(); // No longer need file data
+                const response = await postToGoogleSheet(data);
+                
+                generateSummary(data);
+
+                if (response && response.status === 'success') {
+                     alert("Submission successful! Your report is being generated.");
+                } else if (response && response.status === 'error') {
+                     alert("There was an error submitting your data. Please try again or contact us.");
+                     console.error("Submission error:", response.message);
+                }
+
+            } catch (error) {
+                console.error('Error during submission process:', error);
+                alert("A critical error occurred. Please save your data and contact us.");
+                generateSummary(gatherFormData()); 
+            } finally {
+                 submitBtn.disabled = false;
+                 submitBtn.textContent = 'Submit & Generate Summary';
+            }
+        }
+        
+        async function postToGoogleSheet(data) {
+             const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwglp_aXKCjZndjYhbIbC7IK-mydPYLwl0vFl8K5EtwETkAuXh_KI5rEcZLaQqq2C2i/exec';
+             if (SCRIPT_URL.includes('PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE')) {
+                console.warn("Google Apps Script URL is not set. Skipping submission.");
+                return Promise.resolve({ status: 'skipped' });
+            }
+            
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    cache: 'no-cache',
+                    headers: {
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data),
+                });
+                return { status: 'success' };
+            } catch (error) {
+                console.error("Fetch error:", error);
+                return { status: 'error', message: error.toString() };
+            }
+        }
+
+        function generateSummary(data) {
+            if (!data) data = gatherFormData();
+            const logoBase64 = document.querySelector('.logo-container img').src;
+            const orgName = data.orgName ? data.orgName.value : 'The Company';
+            const reportDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const productsHtml = data.products.map(p => `<div class="item"><strong>Product: ${p.name || 'N/A'}</strong><p><strong>Description:</strong> ${p.description || 'N/A'}</p><p><strong>Use Case:</strong> ${p.useCase || 'N/A'}</p></div>`).join('');
+            const certsHtml = `<table><thead><tr><th>Certificate</th><th>Governing Body</th><th>Region</th></tr></thead><tbody>${data.certs.map(c => `<tr><td>${c.name}</td><td>${c.body}</td><td>${c.region}</td></tr>`).join('')}</tbody></table>`;
+            const assetsHtml = `<table><thead><tr><th>Asset</th><th>Link/Reference</th></tr></thead><tbody>${data.assets.map(a => `<tr><td>${a.name}</td><td>${a.link || 'N/A'}</td></tr>`).join('')}</tbody></table>`;
+            const teamHtml = data.team.map(t => `<div class="item"><strong>${t.name} (${t.role})</strong><p><strong>Email:</strong> ${t.email || 'N/A'}</p><p><strong>Responsibilities:</strong> ${t.responsibilities || 'N/A'}</p></div>`).join('');
+            const kpisHtml = `<table><thead><tr><th>KPI</th><th>Current Result</th><th>Target Goal</th></tr></thead><tbody>${data.kpisData.map(k => `<tr><td>${k.name}</td><td>${k.current}</td><td>${k.target}</td></tr>`).join('')}</tbody></table>`;
+
+            const reportHtml = `
+                <html><head><title>MarketFit Blueprint Summary - ${orgName}</title>
+                    <style>
+                        @media print { 
+                            @page { 
+                                size: letter; 
+                                margin: 0;
+                            } 
+                            body { 
+                                -webkit-print-color-adjust: exact !important; 
+                                print-color-adjust: exact !important;
+                                margin: 0;
+                                font-family: 'Archivo', 'Tahoma', sans-serif;
+                                font-size: 13pt;
+                            }
+                            .report-header {
+                                position: fixed;
+                                top: 0;
+                                left: 0;
+                                right: 0;
+                                height: 60px;
+                                padding: 0 10mm;
+                                background-color: #000000 !important;
+                                color: white;
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                            }
+                             .report-footer {
+                                position: fixed;
+                                bottom: 0;
+                                left: 10mm;
+                                right: 10mm;
+                                height: 30px;
+                                font-size: 10pt;
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                                border-top: 1px solid #dee2e6 !important;
+                            }
+                            .content-body { 
+                                margin: calc(60px + 10mm) 10mm 40px 10mm;
+                            }
+                        }
+                        body { font-family: 'Archivo', 'Tahoma', sans-serif; font-size: 13pt; color: #111827; background-color: #ffffff; }
+                        .report-container { max-width: 8.5in; margin: auto; }
+                        .report-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: #000000; color: white;}
+                        .report-footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-top: 1px solid #dee2e6; font-size: 12px; color: #6b7280; }
+                        .logo-bg img { filter: brightness(0) invert(1); max-height: 40px; }
+                        h1 { font-size: 28px; } h2 { font-size: 22px; margin-top: 30px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; color: #D97706; page-break-after: avoid; }
+                        .section { margin-bottom: 25px; page-break-inside: avoid; }
+                        .item { margin-bottom: 15px; }
+                        .item strong { display: block; font-size: 1.1em; color: #374151; margin-bottom: 5px; }
+                        .item p { font-size: 1em; color: #4b5563; white-space: pre-wrap; word-wrap: break-word; margin: 0; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; font-size: 0.9em; }
+                        th { background-color: #f8f9fa !important; font-weight: 600; }
+                    </style>
+                </head><body>
+                    <div class="report-container">
+                        <div class="report-header">
+                           <div class="logo-bg"><img src="${logoBase64}" alt="Logo"></div>
+                           <div style="text-align: right;"><strong>${orgName}</strong><br><span style="font-size: 0.8em;">${reportDate}</span></div>
+                        </div>
+                        <div class="content-body">
+                            <h1>MarketFit Blueprint&trade; Intelligence Report</h1>
+                             <div class="section"><h2>Section 1: Initial Details & Strategy</h2>
+                                <div class="item"><strong>Organization Name</strong><p>${data.orgName.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Contact Person</strong><p>${data.contactPerson.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Role</strong><p>${data.contactRole.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Email</strong><p>${data.contactEmail.value || 'N/A'}</p></div>
+                                <div class="item"><strong>${data.targetMarketRationale.label}</strong><p>${data.targetMarketRationale.value || 'N/A'}</p></div>
+                                <div class="item"><strong>${data.primaryGoal.label}</strong><p>${data.primaryGoal.value || 'N/A'}</p></div>
+                            </div>
+                            <div class="section"><h2>Section 2: Product & Compliance</h2>${productsHtml}<h3>Certifications</h3>${certsHtml}</div>
+                            <div class="section"><h2>Section 3: Home Market Intelligence</h2>
+                                <div class="item"><strong>${data.icp.label}</strong><p>${data.icp.value || 'N/A'}</p></div>
+                                <div class="item"><strong>${data.decisionMakers.label}</strong><p>${data.decisionMakers.value || 'N/A'}</p></div>
+                                <div class="item"><strong>${data.homeCompetitors.label}</strong><p>${data.homeCompetitors.value || 'N/A'}</p></div>
+                            </div>
+                            <div class="section"><h2>Section 4: Operational & Strategic Capabilities</h2>
+                                <div class="item"><strong>Operations & Production</strong><p>${data.operations.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Logistics & Distribution</strong><p>${data.outboundLogistics.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Quality Control & Service</strong><p>${data.qualityControl.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Valuable Capabilities</strong><p>${data.capability_value.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Rare or Unique Capabilities</strong><p>${data.capability_rarity.value || 'N/A'}</p></div>
+                                <div class="item"><strong>Difficult-to-Imitate Capabilities</strong><p>${data.capability_imitability.value || 'N/A'}</p></div>
+                            </div>
+                            <div class="section"><h2>Section 5: Marketing & Sales Baseline</h2>
+                                 <div class="item"><strong>${data.salesProcess.label}</strong><p>${data.salesProcess.value || 'N/A'}</p></div>
+                                 <h3>Existing Assets</h3>${assetsHtml}
+                            </div>
+                            <div class="section"><h2>Section 6: Resources & Baseline Metrics</h2>
+                                 <div class="item"><strong>Allocated Budget (USD)</strong><p>${data.budget.value || 'N/A'}</p></div>
+                                 <h3>International Expansion Team</h3>${teamHtml}
+                                 <h3>Home Market Baseline KPIs</h3>${kpisHtml}
+                            </div>
+                            <div class="section"><h2>Section 7: Final Comments</h2>
+                                 <div class="item"><strong>Additional Comments or Information</strong><p>${data.additionalComments.value || 'None provided.'}</p></div>
+                            </div>
+                        </div>
+                        <div class="report-footer">
+                            <span>The Ideas Factory &copy; ${new Date().getFullYear()}</span>
+                            <span>Page 1</span>
+                        </div>
+                    </div>
+                </body></html>`;
+
+            const reportWindow = window.open('', '_blank');
+            reportWindow.document.write(reportHtml);
+            reportWindow.document.close();
+            setTimeout(() => { reportWindow.print(); }, 500);
+        }
+    </script>
+</body>
+</html>
+
